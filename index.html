@@ -56,6 +56,8 @@
     ["contextmenu", "gesturestart", "dblclick"].forEach(function (name) {
       document.addEventListener(name, function (e) { e.preventDefault(); }, { passive: false });
     });
+    // Space is no key of the game; it must not scroll or page the browser either.
+    window.addEventListener("keydown", function (e) { if (e.code === "Space") e.preventDefault(); });
     // Cancelling the touch events also stops the browser from sending a made-up mouse click
     // after each touch, which the game would read as a second press.
     ["touchstart", "touchmove", "touchend", "touchcancel"].forEach(function (name) {
